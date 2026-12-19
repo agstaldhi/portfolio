@@ -1,0 +1,128 @@
+@font-face {
+  font-family: "Anybody Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 50% 150%;
+  src: url("@fontsource-variable/anybody/files/anybody-latin-standard-normal.woff2")
+    format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Anybody Fallback";
+  src: local("Arial");
+  size-adjust: 106%;
+  ascent-override: 92%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Hanken Grotesk Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2")
+    format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Hanken Fallback";
+  src: local("Arial");
+  size-adjust: 100%;
+  ascent-override: 94%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+:root {
+  --text-display-xl: clamp(2.4rem, 5.2vw, 4.4rem);
+  --text-display-l: clamp(1.95rem, 3.8vw, 3.35rem);
+  --text-heading: clamp(1.2rem, 2vw, 1.65rem);
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+
+  --section-py: clamp(4.5rem, 9vw, 8rem);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 200ms;
+  --dur-theme: 300ms;
+  --radius: 4px;
+}
+
+/* Cinema Obsidian Dark (default) */
+:root,
+[data-theme="dark"] {
+  --bg: #050608;
+  --bg-elevated: #0e1016;
+  --bg-subtle: #161922;
+  --bg-glass: rgba(5, 6, 8, 0.72);
+  --ink: #f3f0ea;
+  --ink-muted: #9ca2ae;
+  --line: rgba(243, 240, 234, 0.12);
+  --line-strong: rgba(243, 240, 234, 0.28);
+  --accent: #f5a623;
+  --accent-bright: #ffd37a;
+  --accent-ink: #050608;
+  --danger: #f08080;
+  --success: #7fd4a8;
+
+  --background: 220 23% 3%;
+  --foreground: 40 24% 94%;
+  --card: 225 22% 7%;
+  --card-foreground: 40 24% 94%;
+  --popover: 225 22% 7%;
+  --popover-foreground: 40 24% 94%;
+  --primary: 37 91% 55%;
+  --primary-foreground: 220 23% 3%;
+  --secondary: 225 18% 13%;
+  --secondary-foreground: 40 24% 94%;
+  --muted: 225 18% 13%;
+  --muted-foreground: 220 11% 65%;
+  --destructive: 0 78% 72%;
+  --destructive-foreground: 220 23% 3%;
+  --border: 225 16% 18%;
+  --input: 225 16% 18%;
+  --ring: 37 91% 55%;
+}
+
+/* Light Gallery Theme (available in Basic / Ringkas mode & toggle) */
+[data-theme="light"] {
+  --bg: #f4f2ed;
+  --bg-elevated: #eae7df;
+  --bg-subtle: #e0dcd2;
+  --bg-glass: rgba(244, 242, 237, 0.88);
+  --ink: #111318;
+  --ink-muted: #4e5565;
+  --line: rgba(17, 19, 24, 0.12);
+  --line-strong: rgba(17, 19, 24, 0.28);
+  --accent: #945f00;
+  --accent-bright: #b67500;
+  --accent-ink: #f4f2ed;
+  --danger: #b4232c;
+  --success: #1f6b47;
+
+  --background: 43 23% 95%;
+  --foreground: 223 17% 8%;
+  --card: 43 20% 90%;
+  --card-foreground: 223 17% 8%;
+  --popover: 43 20% 90%;
+  --popover-foreground: 223 17% 8%;
+  --primary: 38 100% 29%;
+  --primary-foreground: 43 23% 95%;
+  --secondary: 43 16% 85%;
+  --secondary-foreground: 223 17% 8%;
+  --muted: 43 16% 85%;
+  --muted-foreground: 222 13% 35%;
+  --destructive: 356 67% 42%;
+  --destructive-foreground: 43 23% 95%;
+  --border: 40 12% 76%;
+  --input: 40 12% 76%;
+  --ring: 38 100% 29%;
+}

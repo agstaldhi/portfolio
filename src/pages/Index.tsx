@@ -1,25 +1,37 @@
-import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
-import About from "@/components/About";
-import Services from "@/components/Services";
-import Projects from "@/components/Projects";
-import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
-import AnoAI from "@/components/AnoAI";
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
+import { Hero } from "@/components/sections/Hero";
+import { Profil } from "@/components/sections/Profil";
+import { Karya } from "@/components/sections/Karya";
+import { Keahlian } from "@/components/sections/Keahlian";
+import { Jejak } from "@/components/sections/Jejak";
+import { Kontak } from "@/components/sections/Kontak";
+import { measureSections, SECTION_IDS, type SectionId } from "@/gl/scrollBridge";
+import { useExperience } from "@/hooks/experienceContext";
 
-const Index = () => {
+export default function Index() {
+  const location = useLocation();
+  const { scrollToSection } = useExperience();
+
+  useEffect(() => {
+    measureSections();
+    if (location.hash) {
+      const target = location.hash.slice(1) as SectionId;
+      if ((SECTION_IDS as readonly string[]).includes(target)) {
+        const timer = window.setTimeout(() => scrollToSection(target), 60);
+        return () => window.clearTimeout(timer);
+      }
+    }
+  }, [location.hash, scrollToSection]);
+
   return (
-    <div className="min-h-screen bg-background w-full max-w-[100vw] overflow-x-hidden flex flex-col relative z-0">
-      <AnoAI />
-      <Navbar />
+    <main id="main-content" className="relative z-10 flex-1">
       <Hero />
-      <About />
-      <Services />
-      <Projects />
-      <Contact />
-      <Footer />
-    </div>
+      <Profil />
+      <Karya />
+      <Keahlian />
+      <Jejak />
+      <Kontak />
+    </main>
   );
-};
-
-export default Index;
+}

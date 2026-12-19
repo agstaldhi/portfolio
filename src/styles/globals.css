@@ -1,0 +1,195 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+
+  html {
+    font-family: "Hanken Grotesk Variable", "Hanken Fallback", system-ui, sans-serif;
+    font-size: 16px;
+    scroll-padding-top: 5.5rem;
+    background-color: var(--bg);
+    color: var(--ink);
+    max-width: 100%;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    max-width: 100%;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-size: var(--text-body);
+    line-height: 1.6;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color var(--dur-theme) var(--ease-in-out),
+      color var(--dur-theme) var(--ease-in-out);
+  }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  select,
+  label[for],
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]),
+  [role="switch"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: "Anybody Variable", "Anybody Fallback", system-ui, sans-serif;
+    font-variation-settings: "wdth" var(--wdth, 100), "wght" var(--wght, 560);
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+}
+
+.type-display-xl {
+  font-family: "Anybody Variable", "Anybody Fallback", system-ui, sans-serif;
+  font-size: var(--text-display-xl);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  --wght: 620;
+}
+
+.type-display-l {
+  font-family: "Anybody Variable", "Anybody Fallback", system-ui, sans-serif;
+  font-size: var(--text-display-l);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  --wght: 580;
+}
+
+.type-heading {
+  font-family: "Anybody Variable", "Anybody Fallback", system-ui, sans-serif;
+  font-size: var(--text-heading);
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  --wght: 540;
+}
+
+.type-body {
+  font-size: var(--text-body);
+  line-height: 1.65;
+  max-width: 58ch;
+}
+
+.type-small {
+  font-size: var(--text-small);
+  line-height: 1.5;
+}
+
+/* Subtle cinema film grain + vignette framing over the full-screen 3D world */
+.cinema-vignette {
+  background:
+    radial-gradient(ellipse 75% 70% at 50% 48%, transparent 35%, rgba(5, 6, 8, 0.78) 100%),
+    linear-gradient(180deg, rgba(5, 6, 8, 0.62) 0%, transparent 22%, transparent 66%, rgba(5, 6, 8, 0.88) 100%);
+}
+
+.cinema-grain {
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Editorial motion reveal for Basic mode */
+.studio-reveal {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 700ms var(--ease-out), transform 800ms var(--ease-out);
+}
+
+[data-motion-override="on"] .studio-reveal[data-visible="false"] {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+}
+
+.studio-rule {
+  height: 1px;
+  width: 100%;
+  background-color: var(--line-strong);
+  transform-origin: left center;
+  transition: transform 850ms var(--ease-out);
+}
+
+[data-motion-override="on"] .studio-rule[data-visible="false"] {
+  transform: scaleX(0);
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  border-radius: 2px;
+  transform: translateY(-160%);
+  transition: transform var(--dur-micro) var(--ease-out);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* Infinite right-to-left horizontal project card marquee */
+@keyframes work-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.work-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: work-marquee 30s linear infinite;
+  will-change: transform;
+}
+
+.work-marquee-viewport:hover .work-marquee-track,
+.work-marquee-viewport:focus-within .work-marquee-track,
+.work-marquee-track[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+/* Respect OS reduced-motion unless user explicitly clicks Enable/Play */
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion-override="on"]) *,
+  html:not([data-motion-override="on"]) *::before,
+  html:not([data-motion-override="on"]) *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
